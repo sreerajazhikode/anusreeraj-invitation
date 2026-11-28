@@ -60,7 +60,7 @@ const translations = {
     },
     countdown: {
       eyebrow: 'A day to remember',
-      title: 'Until we say “I do”',
+      title: 'Until we tie “the knot”',
       units: ['Days', 'Hours', 'Minutes', 'Seconds'],
       complete: 'Today is the day. We cannot wait to celebrate with you!',
     },
