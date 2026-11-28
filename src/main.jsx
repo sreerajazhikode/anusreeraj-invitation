@@ -107,7 +107,7 @@ const translations = {
     closing: {
       message: 'Your presence and blessings will make our special day even more memorable.',
       signoff: 'With love,',
-      names: 'ANUSREERAJ',
+      names: '♡ANUSREERAJ♡',
       backToTop: 'Back to top',
     },
     music: 'Play wedding music',
@@ -116,7 +116,7 @@ const translations = {
     footer: 'Made with love for our families and friends.',
   },
   ml: {
-    nav: ['A❤️S', 'ഞങ്ങളുടെ കഥ', 'ക്ഷണം', 'വിവരങ്ങൾ', 'ചിത്രങ്ങൾ'],
+    nav: ['A♡S', 'ഞങ്ങളുടെ കഥ', 'ക്ഷണം', 'വിവരങ്ങൾ', 'ചിത്രങ്ങൾ'],
     navLabel: 'പ്രധാന വഴികാട്ടി',
     language: 'English',
     languageLabel: 'Read this invitation in English',
@@ -149,7 +149,7 @@ const translations = {
     invitation: {
       eyebrow: 'കുടുംബാംഗങ്ങളുടെ അനുഗ്രഹത്തോടെ',
       title: 'സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു',
-      message: 'കുടുംബാംഗങ്ങളുടെ അനുഗ്രഹത്തോടെ, ഞങ്ങളുടെ വിവാഹ മംഗളവേളയിൽ പങ്കുചേർന്ന് അനുഗ്രഹിക്കണമെന്ന് സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.',
+      message: <>കുടുംബാംഗങ്ങളുടെ അനുഗ്രഹത്തോടെ,<br/> ഞങ്ങളുടെ വിവാഹ മംഗളവേളയിൽ പങ്കുചേർന്ന്<br /> അനുഗ്രഹിക്കണമെന്ന് സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.</>,
       dateLabel: 'വിവാഹദിനം',
       timeLabel: 'മുഹൂർത്തം',
       venueLabel: 'വേദി',
@@ -178,7 +178,7 @@ const translations = {
     closing: {
       message: 'നിങ്ങളുടെ സാന്നിധ്യവും അനുഗ്രഹവും ഞങ്ങളുടെ ഈ വിശേഷദിനത്തെ കൂടുതൽ മനോഹരമാക്കും.',
       signoff: 'സ്നേഹത്തോടെ,',
-      names: 'അനുശ്രീ ♡♡ ശ്രീരാജ്',
+      names: '♡അനുശ്രീരാജ്♡',
       backToTop: 'മുകളിലേക്ക്',
     },
     music: 'വിവാഹസംഗീതം പ്ലേ ചെയ്യുക',
