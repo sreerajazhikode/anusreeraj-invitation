@@ -5,7 +5,7 @@ import './style.css';
 const wedding = {
   date: new Date('2027-04-04T09:30:00+05:30'),
   bride: {
-    name: 'Anusree Mohan',
+    name: 'Anusree',
     nameMl: 'അനുശ്രീ മോഹൻ',
     father: 'Mohanan A P',
     fatherMl: 'മോഹനൻ എ പി',
@@ -17,7 +17,7 @@ const wedding = {
     addressMl: 'വള്ളിക്കാട്, പി.ഒ. വഴിക്കടവ്, മലപ്പുറം - 679333',
   },
   groom: {
-    name: 'Sreeraj K',
+    name: 'Sreeraj',
     nameMl: 'ശ്രീരാജ് കെ',
     father: 'Sureshan K',
     fatherMl: 'കണ്ണപുരക്കാരൻ സുരേശ',
@@ -324,7 +324,7 @@ function InvitationCard({ t }) {
           <SectionHeading eyebrow={t.invitation.eyebrow}>{t.invitation.title}</SectionHeading>
           <p className="invitation-message">{t.invitation.message}</p>
           <div className="invitation-names">
-            <span>{wedding.bride.name}</span><i>&</i><span>{wedding.groom.name}</span>
+            <span>{wedding.bride.name}</span><i>♡</i><span>{wedding.groom.name}</span>
           </div>
           <div className="invitation-date">
             <span>{t.invitation.dateLabel}</span>
