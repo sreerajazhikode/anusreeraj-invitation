@@ -2,416 +2,546 @@ import React, { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './style.css';
 
-export const weddingData = {
-  bride: { name: 'അനുശ്രീ മോഹൻ', father: 'മോഹനൻ എ പി', mother: 'ബിന്ദു മോഹ', house: 'ആശാരിപറമ്പിൽ ഹൗസ്', address: ['വള്ളിക്കാട്', 'പി ഒ വഴിക്കടവ് ', 'മലപ്പുറം - 679333'] },
-  groom: { name: 'ശ്രീരാജ് കെ', father: 'കണ്ണപുരക്കാരൻ സുരേശ', mother: 'വത്സല പി പി', house: 'കണ്ണപുരക്കാരൻ ഹൗസ്', address: ['വൻകുളത്ത് വയൽ', 'പി ഒ അഴീക്കോട്', 'കണ്ണൂർ - 670009'] },
-  wedding: { date: '04 ഏപ്രിൽ 2027 (1202 മീനം 22)', day: 'ഞായറാഴ്ച', time: <>മുഹൂർത്തം<br />രാവിലെ 9.30 നും 9.50 നും മദ്ധ്യേ</>, venue: 'വധൂ ഗൃഹം', location: 'വഴിക്കടവ്', mapUrl: 'https://goo.gl/maps/zvmKd468vD7VrdoZA?g_st=ac' },
-  groomReception: { date: '04 ഏപ്രിൽ 2027,  ഞായറാഴ്ച', time: 'വൈകിട്ട് 6 മണി മുതൽ 10 മണി വരെ', venue: 'വരന്റെ വീട്ടിൽ', mapUrl: 'https://maps.app.goo.gl/VRp4pXDLXrNSUv7e8' },
-  engagement: { url: 'https://album-umber-alpha.vercel.app/' },
-  closing: { family: 'വേദമിത്ര · വൈഭവ് · അനുഷ · സുസ്മിത · സുഭീഷ്‌നാഥ്  ', signature: 'അനുശ്രീരാജ്' },
-};
-
-export const weddingDataEn = {
-  bride: { name: 'Anusree Mohan', father: 'Mohanan A P', mother: 'Bindu Mohan', house: 'Asariparambil House', address: ['Vallikkad', 'P.O. Vazhikkadavu', 'Malappuram - 679333'] },
-  groom: { name: 'Sreeraj K', father: 'Sureshan K ', mother: 'Valsala P P', house: 'Kannapurakkaran House', address: ['Vankulathu Vayal', 'P.O. Azhikode', 'Kannur - 670009'] },
-  wedding: { date: '04 April 2027(1202 Meenam 22)', day: 'Sunday', time: 'Muhurtham between 9.30 AM & 9.50 AM', venue: "Bride's Residence", location: 'Vazhikkadavu', mapUrl: weddingData.wedding.mapUrl },
-  groomReception: { date: '04 April 2027, Sunday', time: '6 PM to 10 PM', venue: "At the Groom's Residence", mapUrl: weddingData.groomReception.mapUrl },
-  engagement: weddingData.engagement,
-  closing: { family: 'Vedamithra · Vaibhav · Anusha · Susmitha · Subishnath', signature: 'ANUSREERAJ' },
-};
-
-// All visible text, per language
-const CONTENT = {
-  ml: {
-    data: weddingData,
-    pages: ['സ്വാഗതം', 'വധൂവരന്മാർ', 'വിവാഹദിനം', 'താലികെട്ട്', 'വരന്റെ സൽക്കാരം', 'ക്ഷണം', 'ഓർമ്മകൾ', 'മംഗളാശംസകൾ'],
-    langSwitch: 'English',
-    langSwitchLabel: 'Read in English',
-    gate: {
-      eyebrow: 'ഒരു ചെറിയ രഹസ്യം',
-      title: 'എന്നാണു ആ ദിവസം?',
-      lead: 'Scratch Here, നിങ്ങൾ തന്നെ കണ്ടു പിടിക്കൂ!',
-      hint: 'Scratch Here...',
-      cardLabel: 'വിവാഹ തീയതി കാണാൻ ഈ കാർഡ് scratch ചെയ്യുക',
-      reveal: 'തീയതി കാണിക്കുക',
-      progress: 'Scratching',
-      enter: 'ക്ഷണപത്രം തുറക്കുക',
-    },
-    scrollNext: 'അടുത്ത പേജ്',
-    hero: { eyebrow: 'ക്ഷണപത്രം ', title: 'മാംഗല്യം', lines: ['ഞങ്ങളുടെ സന്തോഷത്തിൽ പങ്കുചേരാൻ', 'എല്ലാവരെയും സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.'], photoAlt: 'വധൂവരന്മാരുടെ ചിത്രം', next: 'അടുത്ത പേജിലേക്ക് പോകുക' },
-    couple: { eyebrow: 'ഞങ്ങളുടെ പ്രണയ കഥയുടെ', title: 'പുതിയ അദ്ധ്യായം', lead: 'രണ്ട് ഹൃദയങ്ങൾ ഒന്നായി പുതിയ ജീവിതത്തിലേക്ക് കടക്കുന്നു ', brideAlt: 'വധു അനുശ്രീ മോഹൻ', groomAlt: 'വരൻ ശ്രീരാജ് കെ' },
-    brideParents: (b) => <>{b.father}യുടെയും<br />{b.mother}ന്റെയും മകൾ</>,
-    groomParents: (g) => <>{g.father}ന്റെയും<br />{g.mother}യുടെയും മകൻ</>,
-    date: { eyebrow: 'നിങ്ങൾ കണ്ടു പിടിച്ച രഹസ്യം', title: 'ആ ദിവസം ഇതാ!', lead: 'ഞങ്ങളോടൊപ്പം ആഘോഷിക്കാൻ ഈ ദിവസം മാറ്റിവയ്ക്കൂ.' },
-    wedding: { eyebrow: 'ഒന്നിച്ചുള്ള ജീവിതത്തിലേക്ക്', title: 'താലികെട്ട്' },
-    reception: { eyebrow: 'സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു', title: 'വരന്റെ സൽക്കാരം', photoAlt: 'വധൂവരന്മാരുടെ ഓർമ്മച്ചിത്രം' },
-    directions: 'വഴി കാണുക',
-    photoPending: 'ചിത്രം പിന്നീട് ചേർക്കും',
-    message: { title: 'നിങ്ങളും നിങ്ങളുടെ കുടുംബസമേതവും', lines: ['ഞങ്ങളുടെ ഈ സന്തോഷാഘോഷത്തിൽ', 'പങ്കുചേരുവാൻ സാദരം ക്ഷണിക്കുന്നു.'], photoAlt: 'വധൂവരന്മാരുടെ ചിത്രം' },
-    memories: { eyebrow: 'മനോഹര നിമിഷങ്ങൾ', title: 'ഞങ്ങളുടെ Engagement ഓർമ്മകൾ', lead: ['ഞങ്ങളുടെ മനോഹരമായ Engagement നിമിഷങ്ങൾ', 'കാണുവാൻ താഴെയുള്ള ലിങ്കിൽ ക്ലിക്ക് ചെയ്യുക.'], button: 'ഓർമ്മകളിലേക്ക് പോകാം', photoAlt: 'നിശ്ചയത്തിന്റെ സന്തോഷ നിമിഷം' },
-    closing: { eyebrow: 'സ്നേഹത്തോടെ', title: 'സൗഹാർദ്ദപൂർവ്വം', and: 'എന്ന്', photoAlt: 'അനുശ്രീയും ശ്രീരാജും' },
-    music: { off: 'സംഗീതം നിർത്തുക', on: 'സംഗീതം പ്ലേ ചെയ്യുക', mute: 'മ്യൂട്ട്', sound: 'ശബ്ദം', unmuteLabel: 'ശബ്ദം പുനഃസ്ഥാപിക്കുക', muteLabel: 'മ്യൂട്ട് ചെയ്യുക', hint: 'സംഗീതം കേൾക്കാൻ അമർത്തൂ' },
-    navLabel: 'ക്ഷണക്കത്തിന്റെ പേജുകൾ',
+const wedding = {
+  date: new Date('2027-04-04T09:30:00+05:30'),
+  bride: {
+    name: 'Anusree Mohan',
+    nameMl: 'അനുശ്രീ മോഹൻ',
+    father: 'Mohanan A P',
+    fatherMl: 'മോഹനൻ എ പി',
+    mother: 'Bindu Mohan',
+    motherMl: 'ബിന്ദു മോഹ',
+    house: 'Asariparambil House',
+    houseMl: 'ആശാരിപറമ്പിൽ ഹൗസ്',
+    address: 'Vallikkad, P.O. Vazhikkadavu, Malappuram - 679333',
+    addressMl: 'വള്ളിക്കാട്, പി.ഒ. വഴിക്കടവ്, മലപ്പുറം - 679333',
   },
+  groom: {
+    name: 'Sreeraj K',
+    nameMl: 'ശ്രീരാജ് കെ',
+    father: 'Sureshan K',
+    fatherMl: 'കണ്ണപുരക്കാരൻ സുരേശ',
+    mother: 'Valsala P P',
+    motherMl: 'വത്സല പി പി',
+    house: 'Kannapurakkaran House',
+    houseMl: 'കണ്ണപുരക്കാരൻ ഹൗസ്',
+    address: 'Vankulathu Vayal, P.O. Azhikode, Kannur - 670009',
+    addressMl: 'വൻകുളത്ത് വയൽ, പി.ഒ. അഴീക്കോട്, കണ്ണൂർ - 670009',
+  },
+  wedding: {
+    mapUrl: 'https://goo.gl/maps/zvmKd468vD7VrdoZA?g_st=ac',
+    venue: "Bride's Residence",
+    venueMl: 'വധൂഗൃഹം',
+    location: 'Vazhikkadavu',
+    locationMl: 'വഴിക്കടവ്',
+  },
+  reception: {
+    mapUrl: 'https://maps.app.goo.gl/VRp4pXDLXrNSUv7e8',
+    venue: "Groom's Residence",
+    venueMl: 'വരന്റെ വീട്',
+  },
+  engagementUrl: 'https://album-umber-alpha.vercel.app/',
+};
+
+const translations = {
   en: {
-    data: weddingDataEn,
-    pages: ['Welcome', 'Bride & Groom', 'The Day', 'Wedding Reception', "Groom's Reception", 'Invitation', 'Memories', 'Blessings'],
-    langSwitch: 'മലയാളം',
-    langSwitchLabel: 'മലയാളത്തിൽ വായിക്കുക',
-    gate: {
-      eyebrow: 'A little secret',
-      title: 'When is the big day?',
-      lead: 'Scratch the card and find out!',
-      hint: 'Scratch here...',
-      cardLabel: 'Scratch this card to reveal the wedding date',
-      reveal: 'Show the date',
-      progress: 'Scratched',
-      enter: 'Open the invitation',
+    nav: ['Home', 'Our story', 'Invitation', 'Details', 'Gallery'],
+    navLabel: 'Main navigation',
+    language: 'മലയാളം',
+    languageLabel: 'Read this invitation in Malayalam',
+    hero: {
+      eyebrow: 'Together with our families',
+      title: 'Anusree & Sreeraj',
+      subheading: 'We are getting married!',
+      message: 'Join us as we begin our forever.',
+      date: 'Sunday, 4 April 2027',
+      scroll: 'Discover our invitation',
+      imageAlt: 'Anusree and Sreeraj together',
     },
-    scrollNext: 'Next page',
-    hero: { eyebrow: 'Wedding Invitation', title: 'Mangalyam', lines: ['Please join us in our happiness.', 'We warmly invite you all.'], photoAlt: 'Photo of the bride and groom', next: 'Go to the next page' },
-    couple: { eyebrow: 'A new chapter of', title: 'Our Love Story', lead: 'Two hearts become one as they step into a new life', brideAlt: 'Bride Anusree Mohan', groomAlt: 'Groom Sreeraj K' },
-    brideParents: (b) => <>D/o {b.father} &amp; {b.mother}</>,
-    groomParents: (g) => <>S/o {g.father} &amp; {g.mother}</>,
-    date: { eyebrow: 'The secret you uncovered', title: 'Here is the day!', lead: 'Save this date to celebrate with us.' },
-    wedding: { eyebrow: 'Into a life together', title: 'Tying the Wedding Knot' },
-    reception: { eyebrow: 'With love, we invite you', title: "Groom's Reception", photoAlt: 'A memorable photo of the couple' },
-    directions: 'Get directions',
-    photoPending: 'Photo coming soon',
-    message: { title: 'You and your family are invited', lines: ['To share in the joy of our celebration,', 'we warmly invite you.'], photoAlt: 'Photo of the bride and groom' },
-    memories: { eyebrow: 'Beautiful moments', title: 'Our Engagement Memories', lead: ['To see our beautiful Engagement moments,', 'click the link below.'], button: 'Visit our memories', photoAlt: 'A happy moment from the engagement' },
-    closing: { eyebrow: 'With love', title: 'WITH WARM REGARDS', and: '&', photoAlt: 'Anusree and Sreeraj' },
-    music: { off: 'Pause music', on: 'Play music', mute: 'Muted', sound: 'Sound on', unmuteLabel: 'Unmute', muteLabel: 'Mute', hint: 'Tap to play music' },
-    navLabel: 'Invitation pages',
+    countdown: {
+      eyebrow: 'A day to remember',
+      title: 'Until we say “I do”',
+      units: ['Days', 'Hours', 'Minutes', 'Seconds'],
+      complete: 'Today is the day. We cannot wait to celebrate with you!',
+    },
+    story: {
+      eyebrow: 'A little about us',
+      title: 'Our Story',
+      intro: 'With the love of our families around us, we are looking forward to the moments that will make this day ours.',
+      items: [
+        { title: 'Our journey', text: 'Two families, two lives, and a beautiful new chapter beginning together.', imageAlt: 'Anusree and Sreeraj sharing a moment' },
+        { title: 'Engagement day', text: 'A joyful promise, celebrated with the people closest to our hearts.', imageAlt: 'A portrait of Anusree and Sreeraj' },
+        { title: 'Wedding day', text: 'With our families’ blessings, we begin our life together on 4 April 2027.', imageAlt: 'Anusree and Sreeraj on their wedding invitation' },
+      ],
+      engagementLink: 'See our engagement album',
+    },
+    invitation: {
+      eyebrow: 'With the blessings of our families',
+      title: 'A heartfelt invitation',
+      message: 'With the blessings of our families, we cordially invite you to celebrate the wedding of Anusree & Sreeraj.',
+      dateLabel: 'The wedding day',
+      timeLabel: 'Muhurtham',
+      venueLabel: 'Venue',
+      date: 'Sunday, 4 April 2027',
+      time: 'Between 9:30 & 9:50 AM',
+      venue: "Bride's Residence",
+      place: "Anu's Home",
+      address: 'Asariparambil House, Vallikkad, P.O. Vazhikkadavu, Malappuram - 679333',
+      directions: 'Get directions',
+      share: 'Share the invitation',
+      receptionTitle: "Groom's reception",
+      receptionDate: 'Sunday, 4 April 2027',
+      receptionTime: '6:00 PM – 10:00 PM',
+      receptionVenue: "At the groom's residence",
+      receptionAddress: 'Kannapurakkaran House, Vankulathu Vayal, P.O. Azhikode, Kannur - 670009',
+    },
+    gallery: {
+      eyebrow: 'The two of us',
+      title: 'A few favourite moments',
+      imageAlt: 'Anusree and Sreeraj — a favourite moment',
+      close: 'Close photo',
+      previous: 'Previous photo',
+      next: 'Next photo',
+      counter: 'Photo',
+    },
+    closing: {
+      message: 'Your presence and blessings will make our special day even more memorable.',
+      signoff: 'With love,',
+      names: 'ANUSREERAJ',
+      backToTop: 'Back to top',
+    },
+    music: 'Play wedding music',
+    pauseMusic: 'Pause wedding music',
+    musicUnavailable: 'Wedding music could not be played.',
+    footer: 'Made with love for our families and friends.',
+  },
+  ml: {
+    nav: ['AS', 'ഞങ്ങളുടെ കഥ', 'ക്ഷണം', 'വിവരങ്ങൾ', 'ചിത്രങ്ങൾ'],
+    navLabel: 'പ്രധാന വഴികാട്ടി',
+    language: 'English',
+    languageLabel: 'Read this invitation in English',
+    hero: {
+      eyebrow: 'കുടുംബാംഗങ്ങളുടെ അനുഗ്രഹത്തോടെ',
+      title: 'അനുശ്രീ & ശ്രീരാജ്',
+      subheading: 'ഞങ്ങൾ വിവാഹിതരാകുന്നു!',
+      message: 'ഞങ്ങളുടെ പുതിയ ജീവിതയാത്രയിൽ പങ്കുചേരാൻ സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.',
+      date: '2027 ഏപ്രിൽ 4, ഞായറാഴ്ച',
+      scroll: 'ക്ഷണക്കത്തിലേക്ക്',
+      imageAlt: 'ഒരുമിച്ചുള്ള അനുശ്രീയും ശ്രീരാജും',
+    },
+    countdown: {
+      eyebrow: 'കാത്തിരിക്കുന്ന സുദിനം',
+      title: 'മംഗളമുഹൂർത്തത്തിലേക്ക്',
+      units: ['ദിവസം', 'മണിക്കൂർ', 'മിനിറ്റ്', 'സെക്കൻഡ്'],
+      complete: 'ഇന്നാണ് ആ സുദിനം. നിങ്ങളോടൊപ്പം ആഘോഷിക്കാൻ കാത്തിരിക്കുന്നു!',
+    },
+    story: {
+      eyebrow: 'ഞങ്ങളെക്കുറിച്ച്',
+      title: 'ഞങ്ങളുടെ പ്രണയകഥ',
+      intro: 'കുടുംബങ്ങളുടെ സ്നേഹവും അനുഗ്രഹവും കൂടെ, ഈ ദിനത്തെ ഞങ്ങളുടേതാക്കുന്ന മനോഹര നിമിഷങ്ങൾക്കായി കാത്തിരിക്കുന്നു.',
+      items: [
+        { title: 'ഞങ്ങളുടെ യാത്ര', text: 'രണ്ട് കുടുംബങ്ങൾ, രണ്ട് ജീവിതങ്ങൾ; ഒരുമിച്ച് തുടങ്ങുന്ന മനോഹരമായൊരു പുതിയ അധ്യായം.', imageAlt: 'ഒരുമിച്ചുള്ള അനുശ്രീയുടെയും ശ്രീരാജിന്റെയും നിമിഷം' },
+        { title: 'നിശ്ചയദിനം', text: 'ഹൃദയത്തോട് ചേർന്നവരോടൊപ്പം ആഘോഷിച്ച സന്തോഷത്തിന്റെ വാഗ്ദാനം.', imageAlt: 'അനുശ്രീയുടെയും ശ്രീരാജിന്റെയും ചിത്രം' },
+        { title: 'വിവാഹദിനം', text: 'കുടുംബങ്ങളുടെ അനുഗ്രഹത്തോടെ, 2027 ഏപ്രിൽ 4-ന് ഞങ്ങൾ ഒന്നിച്ചുള്ള ജീവിതം തുടങ്ങുന്നു.', imageAlt: 'വിവാഹക്ഷണക്കത്തിലെ അനുശ്രീയും ശ്രീരാജും' },
+      ],
+      engagementLink: 'നിശ്ചയത്തിന്റെ ചിത്രങ്ങൾ കാണാം',
+    },
+    invitation: {
+      eyebrow: 'കുടുംബാംഗങ്ങളുടെ അനുഗ്രഹത്തോടെ',
+      title: 'സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു',
+      message: 'കുടുംബാംഗങ്ങളുടെ അനുഗ്രഹത്തോടെ, ഞങ്ങളുടെ വിവാഹ മംഗളവേളയിൽ പങ്കുചേർന്ന് അനുഗ്രഹിക്കണമെന്ന് സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു.',
+      dateLabel: 'വിവാഹദിനം',
+      timeLabel: 'മുഹൂർത്തം',
+      venueLabel: 'വേദി',
+      date: '2027 ഏപ്രിൽ 4, ഞായറാഴ്ച',
+      time: 'രാവിലെ 9.30 നും 9.50 നും മധ്യേ',
+      venue: 'വധൂഗൃഹം',
+      place: 'വഴിക്കടവ്',
+      address: 'ആശാരിപറമ്പിൽ ഹൗസ്, വള്ളിക്കാട്, പി.ഒ. വഴിക്കടവ്, മലപ്പുറം - 679333',
+      directions: 'വഴി കാണുക',
+      share: 'ക്ഷണക്കത്ത് പങ്കുവെക്കാം',
+      receptionTitle: 'വരന്റെ വീട്ടിലെ സൽക്കാരം',
+      receptionDate: '2027 ഏപ്രിൽ 4, ഞായറാഴ്ച',
+      receptionTime: 'വൈകിട്ട് 6 മുതൽ രാത്രി 10 വരെ',
+      receptionVenue: 'വരന്റെ വീട്ടിൽ',
+      receptionAddress: 'കണ്ണപുരക്കാരൻ ഹൗസ്, വൻകുളത്ത് വയൽ, പി.ഒ. അഴീക്കോട്, കണ്ണൂർ - 670009',
+    },
+    gallery: {
+      eyebrow: 'ഞങ്ങൾ രണ്ടുപേർ',
+      title: 'പ്രിയപ്പെട്ട ചില നിമിഷങ്ങൾ',
+      imageAlt: 'അനുശ്രീയും ശ്രീരാജും — പ്രിയപ്പെട്ടൊരു നിമിഷം',
+      close: 'ചിത്രം അടയ്ക്കുക',
+      previous: 'മുൻപത്തെ ചിത്രം',
+      next: 'അടുത്ത ചിത്രം',
+      counter: 'ചിത്രം',
+    },
+    closing: {
+      message: 'നിങ്ങളുടെ സാന്നിധ്യവും അനുഗ്രഹവും ഞങ്ങളുടെ ഈ വിശേഷദിനത്തെ കൂടുതൽ മനോഹരമാക്കും.',
+      signoff: 'സ്നേഹത്തോടെ,',
+      names: 'അനുശ്രീ & ശ്രീരാജ്',
+      backToTop: 'മുകളിലേക്ക്',
+    },
+    music: 'വിവാഹസംഗീതം പ്ലേ ചെയ്യുക',
+    pauseMusic: 'വിവാഹസംഗീതം നിർത്തുക',
+    musicUnavailable: 'വിവാഹസംഗീതം പ്ലേ ചെയ്യാനായില്ല.',
+    footer: 'കുടുംബാംഗങ്ങൾക്കും സുഹൃത്തുക്കൾക്കുമായി സ്നേഹത്തോടെ.',
   },
 };
 
-// Background images cycled across pages (couple photos)
-const BG_IMAGES = [
+const photos = [
   '/assets/couple-main.jpg',
   '/assets/couple-1.jpg',
   '/assets/couple-2.jpg',
-  '/assets/couple-main.jpg',
   '/assets/couple-3.jpg',
   '/assets/couple-4.jpg',
   '/assets/couple-5.jpg',
   '/assets/couple-6.jpg',
 ];
+const languageKey = 'wedding-lang';
 
-const SCRATCH_THRESHOLD = 0.45;
-const LANG_KEY = 'wedding-lang';
+function getInitialLanguage() {
+  try {
+    return localStorage.getItem(languageKey) === 'ml' ? 'ml' : 'en';
+  } catch {
+    return 'en';
+  }
+}
 
-// ── Petal rain symbols ────────────────────────────────────────────────
-const PETAL_SYMBOLS = ['❀', '✿', '❁', '✾', '✽', '❃', '❋'];
-
-function FlowerRain() {
-  // Generate 22 petals with staggered positions/timings
-  const petals = Array.from({ length: 22 }, (_, i) => ({
-    id: i,
-    symbol: PETAL_SYMBOLS[i % PETAL_SYMBOLS.length],
-    left: `${(i * 4.7 + Math.sin(i * 1.3) * 8 + 2) % 96}%`,
-    duration: `${6 + (i % 7) * 1.1}s`,
-    delay: `${(i * 0.55) % 8}s`,
-    fontSize: `${0.85 + (i % 5) * 0.18}rem`,
-    opacity: 0.55 + (i % 4) * 0.1,
-  }));
+function SectionHeading({ eyebrow, children, light = false }) {
   return (
-    <div className="flower-rain" aria-hidden="true">
-      {petals.map(p => (
-        <span
-          key={p.id}
-          className="petal"
-          style={{
-            left: p.left,
-            fontSize: p.fontSize,
-            animationDuration: p.duration,
-            animationDelay: p.delay,
-          }}
-        >
-          {p.symbol}
-        </span>
-      ))}
+    <div className={`section-heading${light ? ' section-heading-light' : ''}`}>
+      {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+      <h2>{children}</h2>
+      <span className="heading-rule" aria-hidden="true"><i />✳<i /></span>
     </div>
   );
 }
 
-// ── Per-page background ──────────────────────────────────────────────
-function PageBg({ src }) {
-  return (
-    <div className="page-bg">
-      <img src={src} alt="" aria-hidden="true" loading="lazy" />
-    </div>
-  );
-}
-
-function DecorativeBorder({ children, className = '' }) { return <div className={`frame ${className}`}><div className="frame-inner">{children}</div></div>; }
-function SectionTitle({ children, eyebrow }) { return <header className="section-title">{eyebrow && <span className="eyebrow">{eyebrow}</span>}<h2>{children}</h2><div className="ornament" aria-hidden="true"><i />❈<i /></div></header>; }
-function CouplePhoto({ src, alt, pending, className = '' }) {
-  const [failed, setFailed] = useState(false);
-  return <div className={`photo-shell ${className}`}>{!failed ? <img src={src} alt={alt} loading="lazy" onError={() => setFailed(true)} /> : <div className="photo-placeholder" role="img" aria-label={`${alt} — ${pending}`}><span className="placeholder-flower">❀</span><small>{pending}</small></div>}</div>;
-}
-function LocationCard({ title, subtitle, date, time, mapUrl, directions }) { return <article className="location-card"><span className="lamp" aria-hidden="true">♧</span>{date && <p className="event-date">{date}</p>}<h3>{title}</h3>{subtitle && <p>{subtitle}</p>}{time && <p>{time}</p>}<a className="gold-button" href={mapUrl} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span> {directions}</a></article>; }
-
-function WeddingDate({ date }) {
-  const parts = date.match(/^(.*?)(\s*\([^)]*\))$/);
-  return <strong className="wedding-date">
-    {parts ? <>{parts[1]}<small>{parts[2]}</small></> : date}
-  </strong>;
-}
-
-function DateCard({ wedding }) {
-  return <div className="scratch-card is-revealed"><div className="scratch-message"><span className="date-sparkle">✧</span><WeddingDate date={wedding.date} /><span>{wedding.day}</span></div></div>;
-}
-
-// ── Scratch card (used in the entry gate) ─────────────────────────────
-function ScratchCard({ t, onReveal }) {
-  const canvasRef = useRef(null);
-  const drawing = useRef(false);
-  const last = useRef(null);
-  const lastMeasure = useRef(0);
-  const done = useRef(false);
-  const [progress, setProgress] = useState(0);
-  const [revealed, setRevealed] = useState(false);
-  const { wedding } = t.data;
+function Countdown({ t }) {
+  const [remaining, setRemaining] = useState(() => Math.max(0, wedding.date.getTime() - Date.now()));
 
   useEffect(() => {
-    const canvas = canvasRef.current; if (!canvas) return;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const rect = canvas.getBoundingClientRect();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    canvas.width = rect.width * dpr; canvas.height = rect.height * dpr;
-    ctx.scale(dpr, dpr);
-    const gradient = ctx.createLinearGradient(0, 0, rect.width, rect.height);
-    gradient.addColorStop(0, '#d7c08b'); gradient.addColorStop(.5, '#eee0ba'); gradient.addColorStop(1, '#c5a86d');
-    ctx.fillStyle = gradient; ctx.fillRect(0, 0, rect.width, rect.height);
-    ctx.fillStyle = 'rgba(92,48,51,.74)'; ctx.font = '500 18px "Noto Serif Malayalam", serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(t.gate.hint, rect.width / 2, rect.height / 2);
-    ctx.globalCompositeOperation = 'destination-out';
-    ctx.strokeStyle = '#000'; ctx.lineWidth = 48; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  }, [t]);
+    const timer = window.setInterval(() => {
+      setRemaining(Math.max(0, wedding.date.getTime() - Date.now()));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, []);
 
-  const reveal = () => { if (done.current) return; done.current = true; setRevealed(true); setProgress(1); onReveal(); };
-  const measure = () => {
-    const canvas = canvasRef.current; if (!canvas || done.current) return;
-    const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    const { data } = ctx.getImageData(0, 0, canvas.width, canvas.height);
-    let clear = 0, total = 0;
-    for (let i = 3; i < data.length; i += 28) { total++; if (data[i] < 40) clear++; }
-    const ratio = clear / total; setProgress(ratio);
-    if (ratio >= SCRATCH_THRESHOLD) reveal();
-  };
-  const point = (e) => { const r = canvasRef.current.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; };
-  const scratch = (e) => {
-    if (!drawing.current || done.current) return;
-    const ctx = canvasRef.current.getContext('2d'); const p = point(e); const from = last.current || p;
-    ctx.beginPath(); ctx.moveTo(from.x, from.y); ctx.lineTo(p.x + 0.01, p.y); ctx.stroke(); last.current = p;
-    const now = performance.now(); if (now - lastMeasure.current > 120) { lastMeasure.current = now; measure(); }
-  };
-  const stop = () => { if (!drawing.current) return; drawing.current = false; last.current = null; measure(); };
-  const shown = Math.min(progress / SCRATCH_THRESHOLD, 1);
+  const totalSeconds = Math.floor(remaining / 1000);
+  const values = [
+    Math.floor(totalSeconds / 86400),
+    Math.floor((totalSeconds % 86400) / 3600),
+    Math.floor((totalSeconds % 3600) / 60),
+    totalSeconds % 60,
+  ];
 
-  return <>
-    <div className={`scratch-card gate-card ${revealed ? 'is-revealed' : ''}`}>
-      <div className="scratch-message"><span className="date-sparkle">✧</span><WeddingDate date={wedding.date} /><span>{wedding.day}</span></div>
-      <canvas ref={canvasRef} className={revealed ? 'scratched-off' : ''} aria-label={t.gate.cardLabel}
-        onPointerDown={(e) => { drawing.current = true; last.current = null; e.currentTarget.setPointerCapture(e.pointerId); scratch(e); }}
-        onPointerMove={scratch} onPointerUp={stop} onPointerCancel={stop} />
-      {!revealed && <button className="reveal-button" onClick={reveal}>{t.gate.reveal}</button>}
-    </div>
-    <div className="scratch-progress" role="progressbar" aria-label={t.gate.progress} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(shown * 100)}>
-      <span style={{ width: `${shown * 100}%` }} />
-    </div>
-  </>;
+  return (
+    <section className="countdown-section" aria-labelledby="countdown-title">
+      <div className="countdown-inner">
+        <SectionHeading eyebrow={t.countdown.eyebrow}>
+          <span id="countdown-title">{t.countdown.title}</span>
+        </SectionHeading>
+        {remaining === 0 ? (
+          <p className="countdown-complete">{t.countdown.complete}</p>
+        ) : (
+          <div className="countdown-grid" role="timer" aria-label={`${values[0]} ${t.countdown.units[0]}, ${values[1]} ${t.countdown.units[1]}, ${values[2]} ${t.countdown.units[2]}, ${values[3]} ${t.countdown.units[3]}`}>
+            {values.map((value, index) => (
+              <div className="countdown-unit" key={t.countdown.units[index]}>
+                <span className="countdown-number">{String(value).padStart(2, '0')}</span>
+                <span className="countdown-label">{t.countdown.units[index]}</span>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+    </section>
+  );
 }
 
-// ── Entry gate: language popup → scratch to reveal the date ───────────
-function ScratchStage({ t, onEnter }) {
-  const [revealed, setRevealed] = useState(false);
-  useEffect(() => { if (!revealed) return; const id = setTimeout(onEnter, 3000); return () => clearTimeout(id); }, [revealed, onEnter]);
-  return <div className="gate-panel">
-    <SectionTitle eyebrow={t.gate.eyebrow}>{t.gate.title}</SectionTitle>
-    <p className="lead">{t.gate.lead}</p>
-    <ScratchCard t={t} onReveal={() => setRevealed(true)} />
-    <div className="gate-actions">{revealed && <button className="gold-button gate-enter" onClick={onEnter}>{t.gate.enter}</button>}</div>
-  </div>;
+function Navigation({ lang, t, onLanguageChange }) {
+  return (
+    <header className="site-header">
+      <a className="brand" href="#home" aria-label={`${wedding.bride.name} and ${wedding.groom.name} — Home`}>
+        <span className="brand-mark">A<span>&</span>S</span>
+        <span className="brand-date">04 · 04 · 2027</span>
+      </a>
+      <nav className="main-nav" aria-label={t.navLabel}>
+        {t.nav.map((label, index) => (
+          <a href={`#${['home', 'story', 'invitation', 'details', 'gallery'][index]}`} key={label}>{label}</a>
+        ))}
+      </nav>
+      <button
+        className="language-toggle"
+        type="button"
+        onClick={() => onLanguageChange(lang === 'en' ? 'ml' : 'en')}
+        aria-label={t.languageLabel}
+        lang={lang === 'en' ? 'ml' : 'en'}
+      >
+        {t.language}
+      </button>
+    </header>
+  );
 }
 
-function LanguagePopup({ onChoose }) {
-  return <div className="gate-panel lang-popup" role="group" aria-labelledby="lang-title">
-    <span className="lamp" aria-hidden="true">❈</span>
-    <h2 id="lang-title">ഈ ക്ഷണക്കത്ത് ഇംഗ്ലീഷിൽ വായിക്കണോ?</h2>
-    <p>Would you like to read this invitation in English?</p>
-    <div className="lang-options">
-      <button className="gold-button" onClick={() => onChoose('en')}>English</button>
-      <button className="gold-button outline" onClick={() => onChoose('ml')}>മലയാളം</button>
-    </div>
-  </div>;
+function Story({ t }) {
+  return (
+    <section className="story-section content-section" id="story">
+      <div className="section-wrap">
+        <SectionHeading eyebrow={t.story.eyebrow}>{t.story.title}</SectionHeading>
+        <p className="section-intro">{t.story.intro}</p>
+        <div className="story-grid">
+          {t.story.items.map((item, index) => (
+            <article className={`story-card story-card-${index + 1}`} key={item.title}>
+              <div className="story-image">
+                <img src={photos[index + 1]} alt={item.imageAlt} loading="lazy" decoding="async" />
+                <span className="story-number">0{index + 1}</span>
+              </div>
+              <div className="story-copy">
+                <span className="story-marker" aria-hidden="true">✳</span>
+                <h3>{item.title}</h3>
+                <p>{item.text}</p>
+                {index === 1 && (
+                  <a className="text-link" href={wedding.engagementUrl} target="_blank" rel="noopener noreferrer">
+                    {t.story.engagementLink}<span aria-hidden="true"> ↗</span>
+                  </a>
+                )}
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
 }
 
-function Gate({ stage, t, onChoose, onEnter }) {
-  return <div className={`gate ${stage === 'leaving' ? 'gate-out' : ''}`} role="dialog" aria-modal="true">
-    <FlowerRain />
-    {stage === 'lang' ? <LanguagePopup onChoose={onChoose} /> : <ScratchStage key={t.langSwitch} t={t} onEnter={onEnter} />}
-  </div>;
+function InvitationCard({ t }) {
+  const shareText = `${t.hero.title} — ${t.invitation.date}, ${t.invitation.time}. ${t.invitation.venue}, ${t.invitation.place}.`;
+  return (
+    <section className="invitation-section content-section" id="invitation">
+      <div className="invitation-frame">
+        <div className="invitation-card">
+          <span className="invitation-ornament" aria-hidden="true">❧</span>
+          <SectionHeading eyebrow={t.invitation.eyebrow}>{t.invitation.title}</SectionHeading>
+          <p className="invitation-message">{t.invitation.message}</p>
+          <div className="invitation-names">
+            <span>{wedding.bride.name}</span><i>&</i><span>{wedding.groom.name}</span>
+          </div>
+          <div className="invitation-date">
+            <span>{t.invitation.dateLabel}</span>
+            <strong>{t.invitation.date}</strong>
+          </div>
+          <div className="invitation-details">
+            <div><span>{t.invitation.timeLabel}</span><strong>{t.invitation.time}</strong></div>
+            <div><span>{t.invitation.venueLabel}</span><strong>{t.invitation.venue}</strong><small>{t.invitation.place}</small></div>
+          </div>
+          <a className="button button-dark" href={`https://wa.me/?text=${encodeURIComponent(shareText)}`} target="_blank" rel="noopener noreferrer">
+            <span aria-hidden="true">↗</span>{t.invitation.share}
+          </a>
+          <span className="invitation-ornament invitation-ornament-bottom" aria-hidden="true">❧</span>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function EventCard({ title, date, time, venue, address, mapUrl, directions, primary = false }) {
+  return (
+    <article className={`event-card${primary ? ' event-card-primary' : ''}`}>
+      <span className="event-symbol" aria-hidden="true">{primary ? '✳' : '❧'}</span>
+      <p className="event-date">{date}</p>
+      <h3>{title}</h3>
+      <p className="event-time">{time}</p>
+      <p className="event-venue">{venue}</p>
+      <p className="event-address">{address}</p>
+      <a className="text-link" href={mapUrl} target="_blank" rel="noopener noreferrer">
+        {directions}<span aria-hidden="true"> ↗</span>
+      </a>
+    </article>
+  );
+}
+
+function WeddingDetails({ t, lang }) {
+  const bride = wedding.bride;
+  const groom = wedding.groom;
+  return (
+    <section className="details-section content-section" id="details">
+      <div className="section-wrap">
+        <SectionHeading eyebrow={t.invitation.dateLabel}>{t.nav[3]}</SectionHeading>
+        <p className="section-intro details-date">{t.invitation.date}</p>
+        <div className="event-grid">
+          <EventCard
+            primary
+            title={t.invitation.venue}
+            date={t.invitation.date}
+            time={t.invitation.time}
+            venue={t.invitation.place}
+            address={`${lang === 'en' ? bride.house : bride.houseMl}, ${lang === 'en' ? bride.address : bride.addressMl}`}
+            mapUrl={wedding.wedding.mapUrl}
+            directions={t.invitation.directions}
+          />
+          <EventCard
+            title={t.invitation.receptionTitle}
+            date={t.invitation.receptionDate}
+            time={t.invitation.receptionTime}
+            venue={t.invitation.receptionVenue}
+            address={`${lang === 'en' ? groom.house : groom.houseMl}, ${lang === 'en' ? groom.address : groom.addressMl}`}
+            mapUrl={wedding.reception.mapUrl}
+            directions={t.invitation.directions}
+          />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function Gallery({ t }) {
+  const [selected, setSelected] = useState(null);
+  const closeButton = useRef(null);
+
+  useEffect(() => {
+    if (selected === null) return undefined;
+    closeButton.current?.focus();
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setSelected(null);
+      if (event.key === 'ArrowRight') setSelected((current) => (current + 1) % photos.length);
+      if (event.key === 'ArrowLeft') setSelected((current) => (current - 1 + photos.length) % photos.length);
+    };
+    document.addEventListener('keydown', handleKeyDown);
+    document.body.classList.add('lightbox-open');
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.classList.remove('lightbox-open');
+    };
+  }, [selected]);
+
+  return (
+    <section className="gallery-section content-section" id="gallery">
+      <div className="section-wrap">
+        <SectionHeading eyebrow={t.gallery.eyebrow}>{t.gallery.title}</SectionHeading>
+        <div className="gallery-grid">
+          {photos.map((src, index) => (
+            <button className={`gallery-image gallery-image-${index + 1}`} type="button" key={src} onClick={() => setSelected(index)} aria-label={`${t.gallery.imageAlt} ${index + 1}`}>
+              <img src={src} alt={t.gallery.imageAlt} loading="lazy" decoding="async" />
+              <span className="gallery-zoom" aria-hidden="true">↗</span>
+            </button>
+          ))}
+        </div>
+      </div>
+      {selected !== null && (
+        <div className="lightbox" role="dialog" aria-modal="true" aria-label={t.gallery.imageAlt} onClick={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
+          <button className="lightbox-close" type="button" ref={closeButton} onClick={() => setSelected(null)} aria-label={t.gallery.close}>×</button>
+          <button className="lightbox-arrow lightbox-previous" type="button" onClick={() => setSelected((selected - 1 + photos.length) % photos.length)} aria-label={t.gallery.previous}>‹</button>
+          <figure>
+            <img src={photos[selected]} alt={t.gallery.imageAlt} />
+            <figcaption>{t.gallery.counter} {selected + 1} / {photos.length}</figcaption>
+          </figure>
+          <button className="lightbox-arrow lightbox-next" type="button" onClick={() => setSelected((selected + 1) % photos.length)} aria-label={t.gallery.next}>›</button>
+        </div>
+      )}
+    </section>
+  );
 }
 
 function MusicControl({ t }) {
-  const audioRef = useRef(null); const [playing, setPlaying] = useState(false); const [muted, setMuted] = useState(false); const [needsGesture, setNeedsGesture] = useState(false);
-  const play = async () => { try { await audioRef.current.play(); setPlaying(true); setNeedsGesture(false); } catch { setNeedsGesture(true); } };
-  useEffect(() => {
-    const audio = audioRef.current;
-    audio.volume = .35;
-    play();
-    const startAfterGesture = () => play();
-    window.addEventListener('pointerdown', startAfterGesture, { once: true });
-    window.addEventListener('keydown', startAfterGesture, { once: true });
-    return () => {
-      window.removeEventListener('pointerdown', startAfterGesture);
-      window.removeEventListener('keydown', startAfterGesture);
-    };
-  }, []);
-  const toggle = async () => { if (playing) { audioRef.current.pause(); setPlaying(false); } else await play(); };
-  return <div className="music-wrap"><audio ref={audioRef} src="/assets/background-music.mp3" autoPlay preload="auto" loop onError={() => { setPlaying(false); setNeedsGesture(false); }} />{needsGesture && <span className="music-hint">{t.music.hint}</span>}<button className="music-control" aria-label={`${playing ? t.music.off : t.music.on}; ${muted ? t.music.mute : t.music.sound}`} onClick={toggle}>{playing ? '♫' : '♪'}</button><button className="mute-control" aria-label={muted ? t.music.unmuteLabel : t.music.muteLabel} onClick={() => { const next = !muted; setMuted(next); audioRef.current.muted = next; }}>{muted ? '×' : '·'}</button></div>;
+  const audio = useRef(null);
+  const [playing, setPlaying] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
+
+  async function toggleMusic() {
+    if (!audio.current) return;
+    if (playing) {
+      audio.current.pause();
+      setPlaying(false);
+      return;
+    }
+    try {
+      await audio.current.play();
+      setPlaying(true);
+      setUnavailable(false);
+    } catch {
+      setUnavailable(true);
+    }
+  }
+
+  return (
+    <div className="music-control-wrap">
+      <audio ref={audio} src="/assets/background-music.mp3" preload="none" loop onEnded={() => setPlaying(false)} />
+      {unavailable && <span className="music-error" role="status">{t.musicUnavailable}</span>}
+      <button className="music-button" type="button" onClick={toggleMusic} aria-label={playing ? t.pauseMusic : t.music} aria-pressed={playing}>
+        <span aria-hidden="true">{playing ? 'Ⅱ' : '♫'}</span>
+      </button>
+    </div>
+  );
 }
 
-function PageNavigation({ active, goTo, t }) { return <nav className="page-dots" aria-label={t.navLabel}>{t.pages.map((label, i) => <button key={label} className={active === i ? 'active' : ''} aria-label={`${i + 1}. ${label}`} aria-current={active === i ? 'step' : undefined} onClick={() => goTo(i)}><span>{label}</span></button>)}</nav>; }
-
 function App() {
-  const [lang, setLang] = useState(() => localStorage.getItem(LANG_KEY) === 'en' ? 'en' : 'ml');
-  // Gate shows on every visit: ask language (first visit only) → scratch → open
-  const [stage, setStage] = useState(() => localStorage.getItem(LANG_KEY) ? 'scratch' : 'lang');
-  const [active, setActive] = useState(0); const sectionRefs = useRef([]);
-  const t = CONTENT[lang]; const d = t.data;
-  const gateOpen = stage !== 'done';
+  const [lang, setLang] = useState(getInitialLanguage);
+  const t = translations[lang];
 
-  useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  useEffect(() => { document.body.style.overflow = gateOpen ? 'hidden' : ''; return () => { document.body.style.overflow = ''; }; }, [gateOpen]);
-  useEffect(() => { const observer = new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) setActive(Number(e.target.dataset.page)); }), { threshold: .55 }); sectionRefs.current.forEach(s => s && observer.observe(s)); return () => observer.disconnect(); }, []);
-  const goTo = (i) => sectionRefs.current[i]?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  const chooseLang = (l) => { localStorage.setItem(LANG_KEY, l); setLang(l); setStage(s => s === 'lang' ? 'scratch' : s); };
-  const toggleLang = () => chooseLang(lang === 'ml' ? 'en' : 'ml');
-  const enter = React.useCallback(() => { setStage(s => s === 'scratch' ? 'leaving' : s); }, []);
   useEffect(() => {
-    if (stage !== 'leaving') return;
-    const id = setTimeout(() => {
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      setStage('done');
-    }, 700);
-    return () => clearTimeout(id);
-  }, [stage]);
+    document.documentElement.lang = lang;
+    document.title = lang === 'en'
+      ? 'Anusree & Sreeraj — Wedding Invitation'
+      : 'അനുശ്രീ & ശ്രീരാജ് — വിവാഹക്ഷണം';
+    const description = lang === 'en'
+      ? 'Together with our families, join Anusree and Sreeraj as they celebrate their wedding on 4 April 2027 in Vazhikkadavu, Kerala.'
+      : 'കുടുംബാംഗങ്ങളുടെ അനുഗ്രഹത്തോടെ, 2027 ഏപ്രിൽ 4-ന് വഴിക്കടവിൽ നടക്കുന്ന അനുശ്രീയുടെയും ശ്രീരാജിന്റെയും വിവാഹത്തിൽ പങ്കുചേരൂ.';
+    document.querySelector('meta[name="description"]')?.setAttribute('content', description);
+    document.querySelector('meta[property="og:title"]')?.setAttribute('content', document.title);
+    document.querySelector('meta[property="og:description"]')?.setAttribute('content', description);
+  }, [lang]);
 
-  return <>
-    {gateOpen && <Gate stage={stage} t={t} onChoose={chooseLang} onEnter={enter} />}
-    {stage !== 'lang' && <button className="lang-toggle" onClick={toggleLang} aria-label={t.langSwitchLabel} lang={lang === 'ml' ? 'en' : 'ml'}>{t.langSwitch}</button>}
-    <FlowerRain />
-    <PageNavigation active={active} goTo={goTo} t={t} /><MusicControl t={t} />
-    {active < t.pages.length - 1 && <button className="next-page" onClick={() => goTo(active + 1)} aria-label={t.scrollNext}>↓</button>}
-    <main>
-      {/* PAGE 0 — Hero */}
-      <section className="page hero" data-page="0" ref={el => sectionRefs.current[0] = el}>
-        <PageBg src={BG_IMAGES[0]} />
-        <div className="hero-photo" aria-hidden="true"><CouplePhoto src="/assets/couple-main.jpg" alt={t.hero.photoAlt} pending={t.photoPending} /></div>
-        <DecorativeBorder className="hero-frame">
+  function changeLanguage(nextLanguage) {
+    setLang(nextLanguage);
+    try {
+      localStorage.setItem(languageKey, nextLanguage);
+    } catch {
+      // The selected language still applies for this visit if storage is unavailable.
+    }
+  }
+
+  return (
+    <>
+      <Navigation lang={lang} t={t} onLanguageChange={changeLanguage} />
+      <main>
+        <section className="hero-section" id="home">
+          <div className="hero-photo">
+            <img src="/assets/couple-main.jpg" alt={t.hero.imageAlt} fetchPriority="high" />
+          </div>
+          <div className="hero-wash" aria-hidden="true" />
+          <div className="hero-botanical hero-botanical-left" aria-hidden="true">❧</div>
+          <div className="hero-botanical hero-botanical-right" aria-hidden="true">❧</div>
           <div className="hero-copy">
-            <span className="eyebrow">{t.hero.eyebrow}</span>
+            <span className="hero-eyebrow">{t.hero.eyebrow}</span>
+            <span className="hero-flourish" aria-hidden="true">✳</span>
             <h1>{t.hero.title}</h1>
-            <div className="ornament" aria-hidden="true"><i />❈<i /></div>
-            <p className="name">{d.bride.name}</p>
-            <span className="ampersand">&</span>
-            <p className="name">{d.groom.name}</p>
-            <p className="invite-line">{t.hero.lines[0]}<br />{t.hero.lines[1]}</p>
-            <button className="scroll-cue" onClick={() => goTo(1)} aria-label={t.hero.next}>↓</button>
+            <p className="hero-subheading">{t.hero.subheading}</p>
+            <span className="hero-divider" aria-hidden="true"><i />♡<i /></span>
+            <p className="hero-message">{t.hero.message}</p>
+            <p className="hero-date">{t.hero.date}</p>
+            <a className="hero-scroll" href="#story" aria-label={t.hero.scroll}><span aria-hidden="true">↓</span></a>
           </div>
-        </DecorativeBorder>
-      </section>
+          <span className="hero-index" aria-hidden="true">A · S&nbsp;&nbsp; / &nbsp;&nbsp;2027</span>
+        </section>
 
-      {/* PAGE 1 — Couple introduction */}
-      <section className="page couple-page" data-page="1" ref={el => sectionRefs.current[1] = el}>
-        <PageBg src={BG_IMAGES[1]} />
-        <SectionTitle eyebrow={t.couple.eyebrow}>{t.couple.title}</SectionTitle>
-        <p className="lead">{t.couple.lead}</p>
-        <div className="couple-grid">
-          <article className="person">
-            <CouplePhoto src="/assets/bride.jpg" alt={t.couple.brideAlt} pending={t.photoPending} />
-            <h3>{d.bride.name}</h3>
-            <p>{t.brideParents(d.bride)}</p>
-            <address>{d.bride.house}<br />{d.bride.address.map(a => <React.Fragment key={a}>{a}<br /></React.Fragment>)}</address>
-          </article>
-          <span className="between-ornament" aria-hidden="true">❈</span>
-          <article className="person">
-            <CouplePhoto src="/assets/groom.jpg" alt={t.couple.groomAlt} pending={t.photoPending} className="landscape" />
-            <h3>{d.groom.name}</h3>
-            <p>{t.groomParents(d.groom)}</p>
-            <address>{d.groom.house}<br />{d.groom.address.map(a => <React.Fragment key={a}>{a}<br /></React.Fragment>)}</address>
-          </article>
-        </div>
-      </section>
+        <Countdown t={t} />
+        <Story t={t} />
+        <InvitationCard t={t} />
+        <WeddingDetails t={t} lang={lang} />
+        <Gallery t={t} />
 
-      {/* PAGE 2 — The date (revealed at the entry gate) */}
-      <section className="page scratch-page" data-page="2" ref={el => sectionRefs.current[2] = el}>
-        <PageBg src={BG_IMAGES[2]} />
-        <SectionTitle eyebrow={t.date.eyebrow}>{t.date.title}</SectionTitle>
-        <p className="lead">{t.date.lead}</p>
-        <DateCard wedding={d.wedding} />
-      </section>
-
-      {/* PAGE 3 — Wedding event */}
-      <section className="page event-page" data-page="3" ref={el => sectionRefs.current[3] = el}>
-        <PageBg src={BG_IMAGES[3]} />
-        <SectionTitle eyebrow={t.wedding.eyebrow}>{t.wedding.title}</SectionTitle>
-        <LocationCard title={d.wedding.venue} subtitle={d.wedding.location} date={d.wedding.date + ' · ' + d.wedding.day} time={d.wedding.time} mapUrl={d.wedding.mapUrl} directions={t.directions} />
-      </section>
-
-      {/* PAGE 4 — Groom's reception */}
-      <section className="page event-page groom-event" data-page="4" ref={el => sectionRefs.current[4] = el}>
-        <PageBg src={BG_IMAGES[4]} />
-        <SectionTitle eyebrow={t.reception.eyebrow}>{t.reception.title}</SectionTitle>
-        <LocationCard title={d.groomReception.venue} date={d.groomReception.date} time={d.groomReception.time} mapUrl={d.groomReception.mapUrl} directions={t.directions} />
-        <CouplePhoto className="side-photo" src="/assets/couple-3.jpg" alt={t.reception.photoAlt} pending={t.photoPending} />
-      </section>
-
-      {/* PAGE 5 — Invitation message */}
-      <section className="page message-page" data-page="5" ref={el => sectionRefs.current[5] = el}>
-        <PageBg src={BG_IMAGES[5]} />
-        <CouplePhoto className="message-photo" src="/assets/couple-4.jpg" alt={t.message.photoAlt} pending={t.photoPending} />
-        <DecorativeBorder>
-          <div className="message-copy">
-            <SectionTitle>{t.message.title}</SectionTitle>
-            <p>{t.message.lines[0]}</p>
-            <p>{t.message.lines[1]}</p>
-          </div>
-        </DecorativeBorder>
-      </section>
-
-      {/* PAGE 6 — Engagement memories */}
-      <section className="page memories-page" data-page="6" ref={el => sectionRefs.current[6] = el}>
-        <PageBg src={BG_IMAGES[6]} />
-        <CouplePhoto className="memories-photo" src="/assets/couple-5.jpg" alt={t.memories.photoAlt} pending={t.photoPending} />
-        <DecorativeBorder>
-          <SectionTitle eyebrow={t.memories.eyebrow}>{t.memories.title}</SectionTitle>
-          <p className="lead">{t.memories.lead[0]}<br />{t.memories.lead[1]}</p>
-          <a className="gold-button" href={d.engagement.url} target="_blank" rel="noopener noreferrer">{t.memories.button} <span aria-hidden="true">↗</span></a>
-        </DecorativeBorder>
-      </section>
-
-      {/* PAGE 7 — Closing */}
-      <section className="page closing-page" data-page="7" ref={el => sectionRefs.current[7] = el}>
-        <PageBg src={BG_IMAGES[7]} />
-        <CouplePhoto className="closing-photo" src="/assets/couple-6.jpg" alt={t.closing.photoAlt} pending={t.photoPending} />
-        <DecorativeBorder>
-          <div className="closing-copy">
-            <span className="eyebrow">{t.closing.eyebrow}</span>
-            <h2>{t.closing.title}</h2>
-            <p>{d.closing.family}</p>
-            <span className="closing-and">{t.closing.and}</span>
-            <h1>{d.closing.signature}</h1>
-            <div className="ornament" aria-hidden="true"><i />❈<i /></div>
-            <button className="back-top" onClick={() => goTo(0)}>↑</button>
-          </div>
-        </DecorativeBorder>
-      </section>
-    </main>
-  </>;
+        <footer className="closing-section">
+          <span className="closing-flourish" aria-hidden="true">✳</span>
+          <p className="closing-message">{t.closing.message}</p>
+          <p className="closing-signoff">{t.closing.signoff}</p>
+          <p className="closing-names">{t.closing.names}</p>
+          <a className="back-to-top" href="#home">{t.closing.backToTop}<span aria-hidden="true"> ↑</span></a>
+          <span className="footer-note">{t.footer}</span>
+        </footer>
+      </main>
+      <MusicControl t={t} />
+    </>
+  );
 }
 
 createRoot(document.getElementById('root')).render(<React.StrictMode><App /></React.StrictMode>);
