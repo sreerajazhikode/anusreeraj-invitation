@@ -222,6 +222,8 @@ button:focus-visible, a:focus-visible { outline: 3px solid #70283d; outline-offs
 }
 .scratch-message { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .4rem; color: var(--maroon); background: radial-gradient(ellipse, #fffdf8, #f5ead6); }
 .scratch-message strong { font-size: clamp(2rem, 6vw, 3.6rem); font-weight: 600; }
+.scratch-message .wedding-date { width: 100%; text-align: center; }
+.wedding-date small { display: block; font-size: .55em; font-weight: 500; }
 .scratch-message span:not(.date-sparkle) { font-size: 1.2rem; }
 .date-sparkle { color: var(--gold); font-size: 1.3rem; }
 .scratch-card canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }

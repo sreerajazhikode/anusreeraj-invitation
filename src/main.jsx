@@ -5,17 +5,17 @@ import './style.css';
 export const weddingData = {
   bride: { name: 'അനുശ്രീ മോഹൻ', father: 'മോഹനൻ എ പി', mother: 'ബിന്ദു മോഹ', house: 'ആശാരിപറമ്പിൽ ഹൗസ്', address: ['വള്ളിക്കാട്', 'പി ഒ വഴിക്കടവ് ', 'മലപ്പുറം - 679333'] },
   groom: { name: 'ശ്രീരാജ് കെ', father: 'കണ്ണപുരക്കാരൻ സുരേശ', mother: 'വത്സല പി പി', house: 'കണ്ണപുരക്കാരൻ ഹൗസ്', address: ['വൻകുളത്ത് വയൽ', 'പി ഒ അഴീക്കോട്', 'കണ്ണൂർ - 670009'] },
-  wedding: { date: '04 ഏപ്രിൽ 2027', day: 'ഞായറാഴ്ച', time: 'ഉച്ചയ്ക്ക് 11 മണി മുതൽ', venue: 'വധൂ ഗൃഹം', location: 'വഴിക്കടവ്', mapUrl: 'https://maps.app.goo.gl/dbYHzCtmvpNHADSv6' },
-  groomReception: { date: '04 ഏപ്രിൽ 2027', time: 'വൈകിട്ട് 5 മണി മുതൽ 9 മണി വരെ', venue: 'വരന്റെ വീട്ടിൽ', mapUrl: 'https://maps.app.goo.gl/VRp4pXDLXrNSUv7e8' },
+  wedding: { date: '04 ഏപ്രിൽ 2027 (1202 മീനം 22)', day: 'ഞായറാഴ്ച', time: <>മുഹൂർത്തം<br />രാവിലെ 9.30 നും 9.50 നും മദ്ധ്യേ</>, venue: 'വധൂ ഗൃഹം', location: 'വഴിക്കടവ്', mapUrl: 'https://goo.gl/maps/zvmKd468vD7VrdoZA?g_st=ac' },
+  groomReception: { date: '04 ഏപ്രിൽ 2027,  ഞായറാഴ്ച', time: 'വൈകിട്ട് 6 മണി മുതൽ 10 മണി വരെ', venue: 'വരന്റെ വീട്ടിൽ', mapUrl: 'https://maps.app.goo.gl/VRp4pXDLXrNSUv7e8' },
   engagement: { url: 'https://album-umber-alpha.vercel.app/' },
   closing: { family: 'വേദമിത്ര · വൈഭവ് · അനുഷ · സുസ്മിത · സുഭീഷ്‌നാഥ്  ', signature: 'അനുശ്രീരാജ്' },
 };
 
 export const weddingDataEn = {
-  bride: { name: 'Anusree Mohan', father: 'Mohanan A P', mother: 'Bindu Moha', house: 'Asharipparambil House', address: ['Vallikkad', 'P.O. Vazhikkadavu', 'Malappuram - 679333'] },
-  groom: { name: 'Sreeraj K', father: 'Kannapurakkaran Suresa', mother: 'Valsala P P', house: 'Kannapurakkaran House', address: ['Vankulathu Vayal', 'P.O. Azhikode', 'Kannur - 670009'] },
-  wedding: { date: '04 April 2027', day: 'Sunday', time: 'From 11 noon', venue: "Bride's Residence", location: 'Vazhikkadavu', mapUrl: weddingData.wedding.mapUrl },
-  groomReception: { date: '04 April 2027', time: '5 PM to 9 PM', venue: "At the groom's residence", mapUrl: weddingData.groomReception.mapUrl },
+  bride: { name: 'Anusree Mohan', father: 'Mohanan A P', mother: 'Bindu Mohan', house: 'Asariparambil House', address: ['Vallikkad', 'P.O. Vazhikkadavu', 'Malappuram - 679333'] },
+  groom: { name: 'Sreeraj K', father: 'Sureshan K ', mother: 'Valsala P P', house: 'Kannapurakkaran House', address: ['Vankulathu Vayal', 'P.O. Azhikode', 'Kannur - 670009'] },
+  wedding: { date: '04 April 2027(1202 Meenam 22)', day: 'Sunday', time: 'Muhurtham between 9.30 AM & 9.50 AM', venue: "Bride's Residence", location: 'Vazhikkadavu', mapUrl: weddingData.wedding.mapUrl },
+  groomReception: { date: '04 April 2027, Sunday', time: '6 PM to 10 PM', venue: "At the Groom's Residence", mapUrl: weddingData.groomReception.mapUrl },
   engagement: weddingData.engagement,
   closing: { family: 'Vedamithra · Vaibhav · Anusha · Susmitha · Subishnath', signature: 'Anu Sree Raj' },
 };
@@ -24,7 +24,7 @@ export const weddingDataEn = {
 const CONTENT = {
   ml: {
     data: weddingData,
-    pages: ['സ്വാഗതം', 'വധൂവരന്മാർ', 'വിവാഹദിനം', 'കല്യാണ സൽക്കാരം', 'വരന്റെ സൽക്കാരം', 'ക്ഷണം', 'ഓർമ്മകൾ', 'മംഗളാശംസകൾ'],
+    pages: ['സ്വാഗതം', 'വധൂവരന്മാർ', 'വിവാഹദിനം', 'താലികെട്ട്', 'വരന്റെ സൽക്കാരം', 'ക്ഷണം', 'ഓർമ്മകൾ', 'മംഗളാശംസകൾ'],
     langSwitch: 'English',
     langSwitchLabel: 'Read in English',
     gate: {
@@ -43,7 +43,7 @@ const CONTENT = {
     brideParents: (b) => <>{b.father}യുടെയും<br />{b.mother}ന്റെയും മകൾ</>,
     groomParents: (g) => <>{g.father}ന്റെയും<br />{g.mother}യുടെയും മകൻ</>,
     date: { eyebrow: 'നിങ്ങൾ കണ്ടു പിടിച്ച രഹസ്യം', title: 'ആ ദിവസം ഇതാ!', lead: 'ഞങ്ങളോടൊപ്പം ആഘോഷിക്കാൻ ഈ ദിവസം മാറ്റിവയ്ക്കൂ.' },
-    wedding: { eyebrow: 'ഒന്നിച്ചുള്ള ജീവിതത്തിലേക്ക്', title: 'കല്യാണ സൽക്കാരം' },
+    wedding: { eyebrow: 'ഒന്നിച്ചുള്ള ജീവിതത്തിലേക്ക്', title: 'താലികെട്ട്' },
     reception: { eyebrow: 'സ്നേഹപൂർവ്വം ക്ഷണിക്കുന്നു', title: 'വരന്റെ സൽക്കാരം', photoAlt: 'വധൂവരന്മാരുടെ ഓർമ്മച്ചിത്രം' },
     directions: 'വഴി കാണുക',
     photoPending: 'ചിത്രം പിന്നീട് ചേർക്കും',
@@ -71,10 +71,10 @@ const CONTENT = {
     scrollNext: 'Next page',
     hero: { eyebrow: 'Wedding Invitation', title: 'Mangalyam', lines: ['Please join us in our happiness.', 'We warmly invite you all.'], photoAlt: 'Photo of the bride and groom', next: 'Go to the next page' },
     couple: { eyebrow: 'A new chapter of', title: 'Our Love Story', lead: 'Two hearts become one as they step into a new life', brideAlt: 'Bride Anusree Mohan', groomAlt: 'Groom Sreeraj K' },
-    brideParents: (b) => <>Daughter of<br />{b.father} &amp; {b.mother}</>,
-    groomParents: (g) => <>Son of<br />{g.father} &amp; {g.mother}</>,
+    brideParents: (b) => <>D/o {b.father} &amp; {b.mother}</>,
+    groomParents: (g) => <>S/o {g.father} &amp; {g.mother}</>,
     date: { eyebrow: 'The secret you uncovered', title: 'Here is the day!', lead: 'Save this date to celebrate with us.' },
-    wedding: { eyebrow: 'Into a life together', title: 'Wedding Reception' },
+    wedding: { eyebrow: 'Into a life together', title: 'Tying the Wedding Knot' },
     reception: { eyebrow: 'With love, we invite you', title: "Groom's Reception", photoAlt: 'A memorable photo of the couple' },
     directions: 'Get directions',
     photoPending: 'Photo coming soon',
@@ -152,8 +152,15 @@ function CouplePhoto({ src, alt, pending, className = '' }) {
 }
 function LocationCard({ title, subtitle, date, time, mapUrl, directions }) { return <article className="location-card"><span className="lamp" aria-hidden="true">♧</span>{date && <p className="event-date">{date}</p>}<h3>{title}</h3>{subtitle && <p>{subtitle}</p>}{time && <p>{time}</p>}<a className="gold-button" href={mapUrl} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">⌖</span> {directions}</a></article>; }
 
+function WeddingDate({ date }) {
+  const parts = date.match(/^(.*?)(\s*\([^)]*\))$/);
+  return <strong className="wedding-date">
+    {parts ? <>{parts[1]}<small>{parts[2]}</small></> : date}
+  </strong>;
+}
+
 function DateCard({ wedding }) {
-  return <div className="scratch-card is-revealed"><div className="scratch-message"><span className="date-sparkle">✧</span><strong>{wedding.date}</strong><span>{wedding.day}</span></div></div>;
+  return <div className="scratch-card is-revealed"><div className="scratch-message"><span className="date-sparkle">✧</span><WeddingDate date={wedding.date} /><span>{wedding.day}</span></div></div>;
 }
 
 // ── Scratch card (used in the entry gate) ─────────────────────────────
@@ -205,7 +212,7 @@ function ScratchCard({ t, onReveal }) {
 
   return <>
     <div className={`scratch-card gate-card ${revealed ? 'is-revealed' : ''}`}>
-      <div className="scratch-message"><span className="date-sparkle">✧</span><strong>{wedding.date}</strong><span>{wedding.day}</span></div>
+      <div className="scratch-message"><span className="date-sparkle">✧</span><WeddingDate date={wedding.date} /><span>{wedding.day}</span></div>
       <canvas ref={canvasRef} className={revealed ? 'scratched-off' : ''} aria-label={t.gate.cardLabel}
         onPointerDown={(e) => { drawing.current = true; last.current = null; e.currentTarget.setPointerCapture(e.pointerId); scratch(e); }}
         onPointerMove={scratch} onPointerUp={stop} onPointerCancel={stop} />
@@ -273,7 +280,14 @@ function App() {
   const chooseLang = (l) => { localStorage.setItem(LANG_KEY, l); setLang(l); setStage(s => s === 'lang' ? 'scratch' : s); };
   const toggleLang = () => chooseLang(lang === 'ml' ? 'en' : 'ml');
   const enter = React.useCallback(() => { setStage(s => s === 'scratch' ? 'leaving' : s); }, []);
-  useEffect(() => { if (stage !== 'leaving') return; const id = setTimeout(() => setStage('done'), 700); return () => clearTimeout(id); }, [stage]);
+  useEffect(() => {
+    if (stage !== 'leaving') return;
+    const id = setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      setStage('done');
+    }, 700);
+    return () => clearTimeout(id);
+  }, [stage]);
 
   return <>
     {gateOpen && <Gate stage={stage} t={t} onChoose={chooseLang} onEnter={enter} />}
