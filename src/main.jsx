@@ -13,8 +13,8 @@ const wedding = {
     motherMl: 'ബിന്ദു മോഹ',
     house: 'Asariparambil House',
     houseMl: 'ആശാരിപറമ്പിൽ ഹൗസ്',
-    address: 'Vallikkad, P.O. Vazhikkadavu, Malappuram - 679333',
-    addressMl: 'വള്ളിക്കാട്, പി.ഒ. വഴിക്കടവ്, മലപ്പുറം - 679333',
+    address: <>Vallikkad, P.O. Vazhikkadavu,<br/> Malappuram - 679333</>,
+    addressMl: <>വള്ളിക്കാട്, പി.ഒ. വഴിക്കടവ്,<br/> മലപ്പുറം - 679333</>,
   },
   groom: {
     name: 'Sreeraj',
@@ -25,8 +25,8 @@ const wedding = {
     motherMl: 'വത്സല പി പി',
     house: 'Kannapurakkaran House',
     houseMl: 'കണ്ണപുരക്കാരൻ ഹൗസ്',
-    address: 'Vankulathu Vayal, P.O. Azhikode, Kannur - 670009',
-    addressMl: 'വൻകുളത്ത് വയൽ, പി.ഒ. അഴീക്കോട്, കണ്ണൂർ - 670009',
+    address: <>Vankulathu Vayal, P.O. Azhikode,<br/> Kannur - 670009</>,
+    addressMl: <>വൻകുളത്ത് വയൽ, പി.ഒ. അഴീക്കോട്,<br/> കണ്ണൂർ - 670009</>,
   },
   wedding: {
     mapUrl: 'https://goo.gl/maps/zvmKd468vD7VrdoZA?g_st=ac',
@@ -142,7 +142,7 @@ const translations = {
       items: [
         { title: 'ഞങ്ങളുടെ യാത്ര', text: <>രണ്ട് കുടുംബങ്ങൾ, രണ്ട് ജീവിതങ്ങൾ;<br /> ഒരുമിച്ച് തുടങ്ങുന്ന മനോഹരമായൊരു<br /> പുതിയ അധ്യായം.</>, imageAlt: 'ഒരുമിച്ചുള്ള അനുശ്രീയുടെയും ശ്രീരാജിന്റെയും നിമിഷം' },
         { title: 'നിശ്ചയദിനം', text: 'ഹൃദയത്തോട് ചേർന്നവരോടൊപ്പം ആഘോഷിച്ച സന്തോഷത്തിന്റെ വാഗ്ദാനം.', imageAlt: 'അനുശ്രീയുടെയും ശ്രീരാജിന്റെയും ചിത്രം' },
-        { title: 'വിവാഹദിനം', text: '<>കുടുംബങ്ങളുടെ അനുഗ്രഹത്തോടെ,<br /> 2027 ഏപ്രിൽ 4-ന് ഞങ്ങൾ ഒന്നിച്ചുള്ള ജീവിതം തുടങ്ങുന്നു.<>', imageAlt: 'വിവാഹക്ഷണക്കത്തിലെ അനുശ്രീയും ശ്രീരാജും' },
+        { title: 'വിവാഹദിനം', text: <>കുടുംബങ്ങളുടെ അനുഗ്രഹത്തോടെ,<br /> 2027 ഏപ്രിൽ 4-ന് ഞങ്ങൾ ഒന്നിച്ചുള്ള ജീവിതം തുടങ്ങുന്നു.</>, imageAlt: 'വിവാഹക്ഷണക്കത്തിലെ അനുശ്രീയും ശ്രീരാജും' },
       ],
       engagementLink: 'നിശ്ചയത്തിന്റെ ചിത്രങ്ങൾ കാണാം',
     },
@@ -375,7 +375,12 @@ function WeddingDetails({ t, lang }) {
             date={t.invitation.date}
             time={t.invitation.time}
             venue={t.invitation.place}
-            address={`${lang === 'en' ? bride.house : bride.houseMl}, ${lang === 'en' ? bride.address : bride.addressMl}`}
+            address={
+              <>
+                {lang === 'en' ? bride.house : bride.houseMl},<br />
+                {lang === 'en' ? bride.address : bride.addressMl}
+              </>
+            }
             mapUrl={wedding.wedding.mapUrl}
             directions={t.invitation.directions}
           />
@@ -384,7 +389,12 @@ function WeddingDetails({ t, lang }) {
             date={t.invitation.receptionDate}
             time={t.invitation.receptionTime}
             venue={t.invitation.receptionVenue}
-            address={`${lang === 'en' ? groom.house : groom.houseMl}, ${lang === 'en' ? groom.address : groom.addressMl}`}
+            address={
+              <>
+                {lang === 'en' ? groom.house : groom.houseMl},<br />
+                {lang === 'en' ? groom.address : groom.addressMl}
+              </>
+            }
             mapUrl={wedding.reception.mapUrl}
             directions={t.invitation.directions}
           />
