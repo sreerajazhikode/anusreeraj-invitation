@@ -17,7 +17,7 @@ export const weddingDataEn = {
   wedding: { date: '04 April 2027(1202 Meenam 22)', day: 'Sunday', time: 'Muhurtham between 9.30 AM & 9.50 AM', venue: "Bride's Residence", location: 'Vazhikkadavu', mapUrl: weddingData.wedding.mapUrl },
   groomReception: { date: '04 April 2027, Sunday', time: '6 PM to 10 PM', venue: "At the Groom's Residence", mapUrl: weddingData.groomReception.mapUrl },
   engagement: weddingData.engagement,
-  closing: { family: 'Vedamithra · Vaibhav · Anusha · Susmitha · Subishnath', signature: 'Anu Sree Raj' },
+  closing: { family: 'Vedamithra · Vaibhav · Anusha · Susmitha · Subishnath', signature: 'ANUSREERAJ' },
 };
 
 // All visible text, per language
@@ -80,7 +80,7 @@ const CONTENT = {
     photoPending: 'Photo coming soon',
     message: { title: 'You and your family are invited', lines: ['To share in the joy of our celebration,', 'we warmly invite you.'], photoAlt: 'Photo of the bride and groom' },
     memories: { eyebrow: 'Beautiful moments', title: 'Our Engagement Memories', lead: ['To see our beautiful Engagement moments,', 'click the link below.'], button: 'Visit our memories', photoAlt: 'A happy moment from the engagement' },
-    closing: { eyebrow: 'With love', title: 'With warm regards', and: 'from', photoAlt: 'Anusree and Sreeraj' },
+    closing: { eyebrow: 'With love', title: 'WITH WARM REGARDS', and: '&', photoAlt: 'Anusree and Sreeraj' },
     music: { off: 'Pause music', on: 'Play music', mute: 'Muted', sound: 'Sound on', unmuteLabel: 'Unmute', muteLabel: 'Mute', hint: 'Tap to play music' },
     navLabel: 'Invitation pages',
   },
@@ -257,10 +257,21 @@ function Gate({ stage, t, onChoose, onEnter }) {
 
 function MusicControl({ t }) {
   const audioRef = useRef(null); const [playing, setPlaying] = useState(false); const [muted, setMuted] = useState(false); const [needsGesture, setNeedsGesture] = useState(false);
-  const play = async () => { try { await audioRef.current.play(); setPlaying(true); setNeedsGesture(false); localStorage.setItem('wedding-music', 'on'); } catch { setNeedsGesture(true); } };
-  useEffect(() => { const a = audioRef.current; a.volume = .35; if (localStorage.getItem('wedding-music') !== 'off') play(); const first = () => { if (localStorage.getItem('wedding-music') !== 'off') play(); }; window.addEventListener('pointerdown', first, { once: true }); window.addEventListener('keydown', first, { once: true }); return () => { window.removeEventListener('pointerdown', first); window.removeEventListener('keydown', first); }; }, []);
-  const toggle = async () => { if (playing) { audioRef.current.pause(); setPlaying(false); localStorage.setItem('wedding-music', 'off'); } else await play(); };
-  return <div className="music-wrap"><audio ref={audioRef} src="/assets/background-music.mp3" loop onError={() => { setPlaying(false); setNeedsGesture(false); }} />{needsGesture && <span className="music-hint">{t.music.hint}</span>}<button className="music-control" aria-label={`${playing ? t.music.off : t.music.on}; ${muted ? t.music.mute : t.music.sound}`} onClick={toggle}>{playing ? '♫' : '♪'}</button><button className="mute-control" aria-label={muted ? t.music.unmuteLabel : t.music.muteLabel} onClick={() => { const next = !muted; setMuted(next); audioRef.current.muted = next; }}>{muted ? '×' : '·'}</button></div>;
+  const play = async () => { try { await audioRef.current.play(); setPlaying(true); setNeedsGesture(false); } catch { setNeedsGesture(true); } };
+  useEffect(() => {
+    const audio = audioRef.current;
+    audio.volume = .35;
+    play();
+    const startAfterGesture = () => play();
+    window.addEventListener('pointerdown', startAfterGesture, { once: true });
+    window.addEventListener('keydown', startAfterGesture, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', startAfterGesture);
+      window.removeEventListener('keydown', startAfterGesture);
+    };
+  }, []);
+  const toggle = async () => { if (playing) { audioRef.current.pause(); setPlaying(false); } else await play(); };
+  return <div className="music-wrap"><audio ref={audioRef} src="/assets/background-music.mp3" autoPlay preload="auto" loop onError={() => { setPlaying(false); setNeedsGesture(false); }} />{needsGesture && <span className="music-hint">{t.music.hint}</span>}<button className="music-control" aria-label={`${playing ? t.music.off : t.music.on}; ${muted ? t.music.mute : t.music.sound}`} onClick={toggle}>{playing ? '♫' : '♪'}</button><button className="mute-control" aria-label={muted ? t.music.unmuteLabel : t.music.muteLabel} onClick={() => { const next = !muted; setMuted(next); audioRef.current.muted = next; }}>{muted ? '×' : '·'}</button></div>;
 }
 
 function PageNavigation({ active, goTo, t }) { return <nav className="page-dots" aria-label={t.navLabel}>{t.pages.map((label, i) => <button key={label} className={active === i ? 'active' : ''} aria-label={`${i + 1}. ${label}`} aria-current={active === i ? 'step' : undefined} onClick={() => goTo(i)}><span>{label}</span></button>)}</nav>; }
